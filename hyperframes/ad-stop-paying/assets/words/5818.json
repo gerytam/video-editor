@@ -1,0 +1,80 @@
+[
+  {
+    "id": "w0",
+    "text": "Stop",
+    "start": 0.16,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "paying",
+    "start": 0.32,
+    "end": 0.56
+  },
+  {
+    "id": "w2",
+    "text": "a",
+    "start": 0.56,
+    "end": 0.64
+  },
+  {
+    "id": "w3",
+    "text": "marketing",
+    "start": 0.64,
+    "end": 1.04
+  },
+  {
+    "id": "w4",
+    "text": "agency",
+    "start": 1.04,
+    "end": 1.36
+  },
+  {
+    "id": "w5",
+    "text": "for",
+    "start": 1.36,
+    "end": 1.52
+  },
+  {
+    "id": "w6",
+    "text": "ads",
+    "start": 1.52,
+    "end": 1.84
+  },
+  {
+    "id": "w7",
+    "text": "that",
+    "start": 1.84,
+    "end": 2
+  },
+  {
+    "id": "w8",
+    "text": "don't",
+    "start": 2,
+    "end": 2.16
+  },
+  {
+    "id": "w9",
+    "text": "work,",
+    "start": 2.16,
+    "end": 2.56
+  },
+  {
+    "id": "w10",
+    "text": "do",
+    "start": 2.56,
+    "end": 2.72
+  },
+  {
+    "id": "w11",
+    "text": "this",
+    "start": 2.72,
+    "end": 2.96
+  },
+  {
+    "id": "w12",
+    "text": "instead.",
+    "start": 2.96,
+    "end": 3.52
+  }
+]

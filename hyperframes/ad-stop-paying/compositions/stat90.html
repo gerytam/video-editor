@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: "TheBoldFont"; src: url("assets/fonts/theboldfont.ttf"); }
+    #root { position: absolute; inset: 0; }
+    #stat90-row { position: absolute; left: 80px; width: 920px; top: 300px; display: flex; justify-content: center; }
+    #stat90-chip {
+      background: #FFE800;
+      color: #000000;
+      font-family: "TheBoldFont", sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      padding: 20px 30px 16px;
+      border-radius: 16px;
+      white-space: nowrap;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="stat90" data-width="1080" data-height="1920">
+    <div id="stat90-wrap" class="clip" data-start="0" data-duration="3.1">
+      <div id="stat90-row"><div id="stat90-chip">90 DAYS OR WE WORK FREE</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#stat90-chip", { scale: 0.5, opacity: 0, rotation: -4, y: 0 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.28, ease: "back.out(2.4)" }, 0);
+    tl.to("#stat90-chip", { opacity: 0, y: -24, duration: 0.133333, ease: "power2.in" }, 2.933333);
+    window.__timelines["stat90"] = tl;
+  </script>
+</template>

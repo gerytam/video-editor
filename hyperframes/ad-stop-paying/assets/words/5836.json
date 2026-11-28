@@ -1,0 +1,74 @@
+[
+  {
+    "id": "w0",
+    "text": "You've",
+    "start": 0.16,
+    "end": 0.48
+  },
+  {
+    "id": "w1",
+    "text": "got",
+    "start": 0.48,
+    "end": 0.64
+  },
+  {
+    "id": "w2",
+    "text": "the",
+    "start": 0.64,
+    "end": 0.8
+  },
+  {
+    "id": "w3",
+    "text": "reviews,",
+    "start": 0.8,
+    "end": 1.44
+  },
+  {
+    "id": "w4",
+    "text": "the",
+    "start": 1.44,
+    "end": 1.6
+  },
+  {
+    "id": "w5",
+    "text": "team,",
+    "start": 1.6,
+    "end": 2.08
+  },
+  {
+    "id": "w6",
+    "text": "and",
+    "start": 2.08,
+    "end": 2.32
+  },
+  {
+    "id": "w7",
+    "text": "you're",
+    "start": 2.32,
+    "end": 2.56
+  },
+  {
+    "id": "w8",
+    "text": "already",
+    "start": 2.56,
+    "end": 2.88
+  },
+  {
+    "id": "w9",
+    "text": "spending",
+    "start": 2.88,
+    "end": 3.2
+  },
+  {
+    "id": "w10",
+    "text": "on",
+    "start": 3.2,
+    "end": 3.44
+  },
+  {
+    "id": "w11",
+    "text": "ads.",
+    "start": 3.44,
+    "end": 3.92
+  }
+]

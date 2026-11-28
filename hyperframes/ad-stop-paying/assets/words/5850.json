@@ -1,0 +1,80 @@
+[
+  {
+    "id": "w0",
+    "text": "DM",
+    "start": 0.08,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "me",
+    "start": 0.4,
+    "end": 0.64
+  },
+  {
+    "id": "w2",
+    "text": "local",
+    "start": 0.64,
+    "end": 0.88
+  },
+  {
+    "id": "w3",
+    "text": "and",
+    "start": 0.96,
+    "end": 1.04
+  },
+  {
+    "id": "w4",
+    "text": "I'll",
+    "start": 1.04,
+    "end": 1.2
+  },
+  {
+    "id": "w5",
+    "text": "show",
+    "start": 1.2,
+    "end": 1.36
+  },
+  {
+    "id": "w6",
+    "text": "you",
+    "start": 1.36,
+    "end": 1.44
+  },
+  {
+    "id": "w7",
+    "text": "how",
+    "start": 1.44,
+    "end": 1.6
+  },
+  {
+    "id": "w8",
+    "text": "this",
+    "start": 1.6,
+    "end": 1.76
+  },
+  {
+    "id": "w9",
+    "text": "works",
+    "start": 1.76,
+    "end": 2
+  },
+  {
+    "id": "w10",
+    "text": "for",
+    "start": 2,
+    "end": 2.16
+  },
+  {
+    "id": "w11",
+    "text": "your",
+    "start": 2.16,
+    "end": 2.32
+  },
+  {
+    "id": "w12",
+    "text": "business.",
+    "start": 2.32,
+    "end": 2.8
+  }
+]

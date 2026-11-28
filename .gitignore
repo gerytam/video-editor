@@ -22,3 +22,4 @@ work/
 # HyperFrames: renders and per-project scratch state
 hyperframes/*/out/
 hyperframes/*/.hyperframes/
+hyperframes/*/assets/clips/

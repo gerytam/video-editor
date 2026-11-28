@@ -1,0 +1,68 @@
+[
+  {
+    "id": "w0",
+    "text": "Your",
+    "start": 1.04,
+    "end": 1.36
+  },
+  {
+    "id": "w1",
+    "text": "ads",
+    "start": 1.36,
+    "end": 1.84
+  },
+  {
+    "id": "w2",
+    "text": "go",
+    "start": 1.84,
+    "end": 2
+  },
+  {
+    "id": "w3",
+    "text": "live",
+    "start": 2,
+    "end": 2.24
+  },
+  {
+    "id": "w4",
+    "text": "within",
+    "start": 2.24,
+    "end": 2.56
+  },
+  {
+    "id": "w5",
+    "text": "seven",
+    "start": 2.56,
+    "end": 2.8
+  },
+  {
+    "id": "w6",
+    "text": "days",
+    "start": 2.8,
+    "end": 3.04
+  },
+  {
+    "id": "w7",
+    "text": "of",
+    "start": 3.04,
+    "end": 3.12
+  },
+  {
+    "id": "w8",
+    "text": "getting",
+    "start": 3.12,
+    "end": 3.44
+  },
+  {
+    "id": "w9",
+    "text": "your",
+    "start": 3.44,
+    "end": 3.6
+  },
+  {
+    "id": "w10",
+    "text": "videos.",
+    "start": 3.6,
+    "end": 4
+  }
+]

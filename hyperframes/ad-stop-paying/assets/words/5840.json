@@ -1,0 +1,56 @@
+[
+  {
+    "id": "w0",
+    "text": "One",
+    "start": 0.4,
+    "end": 0.88
+  },
+  {
+    "id": "w1",
+    "text": "month",
+    "start": 0.88,
+    "end": 1.2
+  },
+  {
+    "id": "w2",
+    "text": "is",
+    "start": 1.2,
+    "end": 1.36
+  },
+  {
+    "id": "w3",
+    "text": "packed",
+    "start": 1.36,
+    "end": 1.84
+  },
+  {
+    "id": "w4",
+    "text": "and",
+    "start": 1.92,
+    "end": 2.08
+  },
+  {
+    "id": "w5",
+    "text": "the",
+    "start": 2.08,
+    "end": 2.24
+  },
+  {
+    "id": "w6",
+    "text": "next",
+    "start": 2.24,
+    "end": 2.48
+  },
+  {
+    "id": "w7",
+    "text": "is",
+    "start": 2.48,
+    "end": 2.72
+  },
+  {
+    "id": "w8",
+    "text": "quiet.",
+    "start": 2.72,
+    "end": 3.28
+  }
+]

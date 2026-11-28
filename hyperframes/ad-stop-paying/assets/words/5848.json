@@ -1,0 +1,92 @@
+[
+  {
+    "id": "w0",
+    "text": "We've",
+    "start": 0.24,
+    "end": 0.56
+  },
+  {
+    "id": "w1",
+    "text": "run",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "this",
+    "start": 0.8,
+    "end": 0.96
+  },
+  {
+    "id": "w3",
+    "text": "same",
+    "start": 0.96,
+    "end": 1.2
+  },
+  {
+    "id": "w4",
+    "text": "system",
+    "start": 1.2,
+    "end": 1.36
+  },
+  {
+    "id": "w5",
+    "text": "for",
+    "start": 1.52,
+    "end": 1.68
+  },
+  {
+    "id": "w6",
+    "text": "more",
+    "start": 1.68,
+    "end": 1.84
+  },
+  {
+    "id": "w7",
+    "text": "than",
+    "start": 1.84,
+    "end": 2
+  },
+  {
+    "id": "w8",
+    "text": "fifty",
+    "start": 2,
+    "end": 2.32
+  },
+  {
+    "id": "w9",
+    "text": "local",
+    "start": 2.32,
+    "end": 2.64
+  },
+  {
+    "id": "w10",
+    "text": "businesses,",
+    "start": 2.64,
+    "end": 3.12
+  },
+  {
+    "id": "w11",
+    "text": "from",
+    "start": 3.12,
+    "end": 3.36
+  },
+  {
+    "id": "w12",
+    "text": "contractors",
+    "start": 3.36,
+    "end": 4
+  },
+  {
+    "id": "w13",
+    "text": "to",
+    "start": 4,
+    "end": 4.16
+  },
+  {
+    "id": "w14",
+    "text": "salons.",
+    "start": 4.16,
+    "end": 4.96
+  }
+]
