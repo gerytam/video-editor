@@ -48,7 +48,8 @@ HOOKS = {
     "stop": dict(clip="5820", lines=["STOP PAYING", "AN AGENCY FOR ADS", "THAT DON'T WORK"],
                  captions_from=10, seam=("L", 0.22), zoom=(1.00, 1.04)),
     "fire": dict(clip="5814", lines=["DON'T FIRE", "YOUR AGENCY", "UNTIL YOU HEAR THIS"],
-                 captions_from=None, seam=("J", 0.35), zoom=(1.00, 1.03)),
+                 captions_from=None, seam=("J", 0.35), zoom=(1.00, 1.03),
+                 top_captions_on_hook=True),  # he's right up at the lens during the J-cut
     "burned": dict(clip="5828", lines=["BURNED BY A", "MARKETING AGENCY?"],
                    captions_from=None, seam=("L", 0.22), zoom=(1.08, 1.12)),
     "business": dict(clip="5831", lines=["YOU DIDN'T BUILD", "A REAL BUSINESS TO", "WAIT ON AN AGENCY"],
@@ -248,13 +249,14 @@ for gi, g in enumerate(groups):
     size = CAPTION_MAX
     while size > CAPTION_MIN and (text_width(text, size) + 0.14 * size * len(g)) * CAPTION_POP > TEXT_BOX_WIDTH - 40 - STROKE:
         size -= 2
-    gdefs.append(dict(words=g, s=s, e=e, size=size))
+    top = bool(hook.get("top_captions_on_hook")) and s < V[1]
+    gdefs.append(dict(words=g, s=s, e=e, size=size, top=top))
 
 cap_html = []
 for gi, g in enumerate(gdefs):
     spans = " ".join(f'<span class="w" data-s="{f(w["s"])}">{disp(w["text"])}</span>' for w in g["words"])
     cap_html.append(
-        f'    <div id="cg{gi}" class="cg" data-s="{f(g["s"])}" data-e="{f(g["e"])}">'
+        f'    <div id="cg{gi}" class="cg{" cg-top" if g["top"] else ""}" data-s="{f(g["s"])}" data-e="{f(g["e"])}">'
         f'<div class="cg-in" style="font-size: {g["size"]}px">{spans}</div></div>'
     )
 
@@ -275,6 +277,7 @@ captions = f"""<template>
       visibility: hidden;
       opacity: 0;
     }}
+    .cg-top {{ top: 290px; }}
     .cg-in {{
       font-family: "TheBoldFont", sans-serif;
       line-height: 1.04;

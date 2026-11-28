@@ -17,14 +17,14 @@
     }
   </style>
   <div id="root" data-composition-id="stat7" data-width="1080" data-height="1920">
-    <div id="stat7-wrap" class="clip" data-start="0" data-duration="1.633333">
+    <div id="stat7-wrap" class="clip" data-start="0" data-duration="1.666666">
       <div id="stat7-row"><div id="stat7-chip">LIVE IN 7 DAYS</div></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#stat7-chip", { scale: 0.5, opacity: 0, rotation: -4, y: 0 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.28, ease: "back.out(2.4)" }, 0);
-    tl.to("#stat7-chip", { opacity: 0, y: -24, duration: 0.133333, ease: "power2.in" }, 1.466666);
+    tl.to("#stat7-chip", { opacity: 0, y: -24, duration: 0.133333, ease: "power2.in" }, 1.5);
     window.__timelines["stat7"] = tl;
   </script>
 </template>
