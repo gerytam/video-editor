@@ -69,3 +69,41 @@ timings are already in `assets/words/`. For a new clip:
 `NODE_USE_ENV_PROXY=1 $L transcribe assets/clips/<n>.mp4 --engine parakeet`
 (the env var lets the speech model download through a proxy), then move
 `assets/clips/transcript.json` to `assets/words/<n>.json`.
+
+## Trial reel captions (@philiprunsads)
+
+One caption per hook, for posting the four renders as Instagram Trial Reels
+through Metricool (brand "philiprunsads"). Cover frame: 500 ms in, with the
+hook card showing.
+
+**stop** (ad-stop.mp4)
+
+> Paying an agency every month and still not sure where your next job is coming from? Stop.
+>
+> We run local Instagram ads that get you known in your area. Ads go live within 7 days of getting your videos, and if you don't make your investment back in 90 days, we work for free until you do.
+>
+> DM me LOCAL and I'll show you how it works for your business.
+
+**fire** (ad-fire.mp4)
+
+> Before you cancel your agency, watch this.
+>
+> Most local businesses I talk to already have the reviews, the team and the ad budget. What's missing is a system built for their area. We've run ours for 50+ local businesses, from contractors to salons.
+>
+> DM me LOCAL and I'll show you how it would work for yours.
+
+**burned** (ad-burned.mp4)
+
+> Got burned by a marketing agency? You're not the only one.
+>
+> Here's how we do it differently: your ads go live within 7 days, and if you follow the system and don't make your investment back in 90 days, we work for free until you do.
+>
+> DM me LOCAL and I'll walk you through it.
+
+**business** (ad-business.mp4)
+
+> You built a real business. You shouldn't be waiting on an agency to call you back.
+>
+> One month packed, the next one quiet? Local Instagram ads fix the slow months. 50+ local businesses run this system, from contractors to salons.
+>
+> DM me LOCAL and I'll show you how it works for yours.
