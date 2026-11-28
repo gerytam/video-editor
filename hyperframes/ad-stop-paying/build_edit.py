@@ -1,20 +1,33 @@
 #!/usr/bin/env python3
-"""Assemble the "stop paying" ad from the cut list below.
+"""Assemble the "stop paying" ad, with J and L cuts, for one hook variant.
 
-Writes index.html (the cuts + punch-ins) and compositions/*.html (hook card,
-captions, stat chips, CTA). Word timings come from assets/words/<clip>.json,
-made with: hyperframes transcribe assets/clips/<clip>.mp4 --engine parakeet
-Text is sized here from TheBoldFont's real metrics (Pillow), so nothing
-depends on font loading at render time.
+    python3 build_edit.py [stop|fire|burned|business]
 
-Re-running overwrites those files, so after hand edits in Studio, edit the
-HTML instead of re-running this.
+Writes index.html (picture cuts, separate dialogue audio, punch-ins) and
+compositions/*.html (hook card, captions, stat chips, CTA). Then:
 
-To try another hook: change the first CUTS entry and HOOK_LINES, re-run,
-then `hyperframes check --safe-zone reels` and render.
+    hyperframes check --safe-zone reels
+    hyperframes render --output out/ad-<variant>.mp4
+
+How the cuts work: every clip is split into a muted <video> and an <audio> of
+the same file. Audio is laid end to end with a fixed breath (GAP) between lines
+and short crossfades of room tone. Each picture cut is then moved off the audio
+join on purpose:
+  L  the next shot appears early, under the end of the current line
+  J  the next line starts under the current shot, then the picture follows
+  cut  the picture changes in the gap, amount after the last word
+Each move is clamped to the footage that exists (a J needs tail after the last
+word, an L needs pre-roll before the first), and the script prints what it got.
+
+Word timings: assets/words/<clip>.json, from
+    NODE_USE_ENV_PROXY=1 hyperframes transcribe assets/clips/<clip>.mp4 --engine parakeet
+Text is sized from TheBoldFont's real metrics (Pillow), so nothing depends on
+font loading at render time. Re-running overwrites the HTML.
 """
 import json
 import math
+import subprocess
+import sys
 from pathlib import Path
 
 from PIL import ImageFont
@@ -25,26 +38,40 @@ FPS = 30
 BRAND = "#FFE800"
 ON_BRAND = "#000000"
 
-# clip id, media in (s), media out (s), start zoom, end zoom, punch (word index, zoom) or None
-CUTS = [
-    ("5820", 0.20, 4.48, 1.00, 1.04, None),       # hook: "Stop paying a marketing agency..."
-    ("5836", 0.06, 3.98, 1.12, 1.15, None),       # "You've got the reviews, the team..."
-    ("5840", 0.28, 3.32, 1.00, 1.04, None),       # "One month is packed and the next is quiet."
-    ("5834", 0.50, 8.58, 1.06, 1.08, (19, 1.20)), # punch in on "ninety"
-    ("5848", 0.12, 4.95, 1.00, 1.03, (8, 1.12)),  # punch in on "fifty"
-    ("5851", 0.92, 4.14, 1.10, 1.13, None),       # "Your ads go live within seven days..."
-    ("5850", 0.00, 2.92, 1.00, 1.05, None),       # CTA: "DM me local..."
+PRE = 0.10    # audio kept before a line's first word
+POST = 0.12   # audio kept after a line's last word
+GAP = 0.14    # breath between one line's last word and the next line's first
+
+# Hook variants. words: (first, end) word indexes to use, end exclusive, None = all.
+# seam: how the hook hands over to the body ("L"/"J"/"cut", seconds).
+HOOKS = {
+    "stop": dict(clip="5820", lines=["STOP PAYING", "AN AGENCY FOR ADS", "THAT DON'T WORK"],
+                 captions_from=10, seam=("L", 0.22), zoom=(1.00, 1.04)),
+    "fire": dict(clip="5814", lines=["DON'T FIRE", "YOUR AGENCY", "UNTIL YOU HEAR THIS"],
+                 captions_from=None, seam=("J", 0.35), zoom=(1.00, 1.03)),
+    "burned": dict(clip="5828", lines=["BURNED BY A", "MARKETING AGENCY?"],
+                   captions_from=None, seam=("L", 0.22), zoom=(1.08, 1.12)),
+    "business": dict(clip="5831", lines=["YOU DIDN'T BUILD", "A REAL BUSINESS TO", "WAIT ON AN AGENCY"],
+                     captions_from=None, seam=("L", 0.22), zoom=(1.00, 1.04)),
+}
+
+# Body. seam = how the previous clip hands over to this one.
+BODY = [
+    dict(clip="5837", zoom=(1.12, 1.15)),                                   # You've got the reviews...
+    dict(clip="5840", words=(0, 4), zoom=(1.00, 1.04), seam=("L", 0.20)),   # One month is packed
+    dict(clip="5845", zoom=(1.00, 1.00), seam=("cut", 0.04), gap=0.24),     # (far away) and the next is quiet.
+    dict(clip="5834", zoom=(1.06, 1.08), punch=(19, 1.20), seam=("J", 0.30)),  # ...ninety days...
+    dict(clip="5848", zoom=(1.00, 1.03), punch=(8, 1.12), seam=("L", 0.12)),   # ...fifty local businesses
+    dict(clip="5851", zoom=(1.10, 1.13), seam=("L", 0.30)),                 # live within seven days
+    dict(clip="5850", zoom=(1.00, 1.05), seam=("J", 0.10)),                 # DM me local...
 ]
 FREEZE = 1.0  # seconds holding the last frame under the CTA card
 
-HOOK_LINES = ["STOP PAYING", "AN AGENCY FOR ADS", "THAT DON'T WORK"]
-HOOK_CAPTIONS_FROM_WORD = 10  # captions take over at "Do this instead."
-
-# id, cut index, word index that triggers it, text (held to the end of that cut)
+# id, clip, word index that triggers it, text, horizontal alignment (held to the end of that shot)
 STATS = [
-    ("stat90", 3, 19, "90 DAYS OR WE WORK FREE", "center"),
-    ("stat50", 4, 8, "50+ LOCAL BUSINESSES", "center"),
-    ("stat7", 5, 5, "LIVE IN 7 DAYS", "flex-end"),  # his head is frame-left in 5851
+    ("stat90", "5834", 19, "90 DAYS OR WE WORK FREE", "center"),
+    ("stat50", "5848", 8, "50+ LOCAL BUSINESSES", "center"),
+    ("stat7", "5851", 5, "LIVE IN 7 DAYS", "flex-end"),  # his head is frame-left in 5851
 ]
 CTA_WORD = "LOCAL"
 
@@ -54,11 +81,11 @@ PAUSE_BREAK = 0.2
 # Never end a caption group on one of these (or on a number): carry it forward.
 WEAK = {"the", "a", "an", "and", "or", "to", "in", "of", "for", "with", "is", "your", "my",
         "on", "at", "from", "than", "more", "this", "i'll", "we'll", "you'll", "you've",
-        "you're", "we've"}
+        "you're", "we've", "by", "been"}
 
-# Layout, in px on the 1080x1920 canvas. Instagram Reels keeps x 65-1015, y 269-1248 clear.
+# Layout, px on the 1080x1920 canvas. Instagram Reels keeps x 65-1015, y 269-1248 clear.
 TEXT_BOX_LEFT, TEXT_BOX_WIDTH = 80, 920
-LOWER_BOTTOM = 1236  # bottom edge of the lower text zone
+LOWER_BOTTOM = 1236
 CAPTION_MAX, CAPTION_MIN, CAPTION_POP = 108, 60, 1.14
 STROKE = 18
 
@@ -76,13 +103,24 @@ def fit(text, max_width, base, minimum):
     return size
 
 
-def f(t):
-    """Frame index -> seconds string, rounded DOWN so a clip never starts after its first frame is sampled."""
-    return f"{math.floor(t / FPS * 1e6) / 1e6:.6f}".rstrip("0").rstrip(".")
+def secs(x):
+    """Seconds -> attribute string, rounded DOWN so nothing starts after its frame is sampled."""
+    return f"{math.floor(x * 1e6) / 1e6:.6f}".rstrip("0").rstrip(".")
+
+
+def f(frames):
+    return secs(frames / FPS)
 
 
 def fr(sec):
     return int(round(sec * FPS))
+
+
+def probe(path, stream):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", f"{stream}:0", "-show_entries", "stream=duration",
+         "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True).stdout.strip()
+    return float(out)
 
 
 def load_words(clip):
@@ -90,44 +128,95 @@ def load_words(clip):
     return data if isinstance(data, list) else data["words"]
 
 
-# ---- timeline, all in integer frames ------------------------------------------------
-cuts = []
-pos = 0
-for clip, mi, mo, z0, z1, punch in CUTS:
-    mi_f, mo_f = fr(mi), fr(mo)
-    dur_f = mo_f - mi_f
-    words = []
-    for w in load_words(clip):
-        if w["end"] <= mi + 0.02 or w["start"] >= mo - 0.02:
-            continue
-        words.append({
-            "text": w["text"],
-            "s": pos + max(fr(w["start"]), mi_f) - mi_f,
-            "e": pos + min(fr(w["end"]), mo_f) - mi_f,
-        })
-    cuts.append(dict(clip=clip, mi=mi_f, dur=dur_f, start=pos, z0=z0, z1=z1, punch=punch, words=words))
-    pos += dur_f
-freeze_start = pos
-TOTAL = pos + fr(FREEZE)
-
-
-def word_frame(ci, wi):
-    return cuts[ci]["words"][wi]["s"]
-
-
 def disp(text):
     core = text.strip(".,?!")
     return DISPLAY.get(core.lower(), core).upper()
 
 
+variant = sys.argv[1] if len(sys.argv) > 1 else "stop"
+if variant not in HOOKS:
+    sys.exit(f"unknown variant {variant!r}; pick one of {', '.join(HOOKS)}")
+hook = HOOKS[variant]
+SEGS = [dict(clip=hook["clip"], zoom=hook["zoom"], captions_from=hook["captions_from"])]
+SEGS += [dict(s) for s in BODY]
+SEGS[1]["seam"] = hook["seam"]
+
+# ---- audio: lay lines end to end ----------------------------------------------------
+for k, s in enumerate(SEGS):
+    mp4 = ROOT / "assets/clips" / f"{s['clip']}.mp4"
+    m4a = ROOT / "assets/clips" / f"{s['clip']}.m4a"
+    if not m4a.exists():
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-vn", "-c:a", "copy", str(m4a)], check=True)
+    allw = load_words(s["clip"])
+    w0, w1 = s.get("words", (0, None))
+    w1 = len(allw) if w1 is None else w1
+    sel = allw[w0:w1]
+    s["vlen"], s["alen"] = probe(mp4, "v"), probe(m4a, "a")
+    s["fw"], s["lw"] = sel[0]["start"], sel[-1]["end"]
+    a_in = max(0.0, s["fw"] - PRE)
+    if w0 > 0:
+        a_in = max(a_in, allw[w0 - 1]["end"] + 0.03)
+    a_out = min(s["alen"] - 0.02, s["lw"] + POST)
+    if w1 < len(allw):
+        a_out = min(a_out, allw[w1]["start"] - 0.03)
+    s["a_in"], s["a_out"], s["sel"] = a_in, a_out, sel
+    if k == 0:
+        s["O"] = -a_in  # timeline = media + O
+    else:
+        p = SEGS[k - 1]
+        s["O"] = p["lw"] + p["O"] + s.get("gap", GAP) - s["fw"]
+        # Room tone must overlap the previous line's, or the join drops to dead silence.
+        floor_in = allw[w0 - 1]["end"] + 0.03 if w0 > 0 else 0.0
+        want_in = (p["a_out"] + p["O"] - 0.08) - s["O"]
+        if a_in > want_in:
+            s["a_in"] = a_in = max(want_in, floor_in)
+
+# ---- picture: move each cut off the audio join ---------------------------------------
+V = [0]
+seam_report = []
+for k in range(1, len(SEGS)):
+    p, s = SEGS[k - 1], SEGS[k]
+    kind, amt = s["seam"]
+    lw_t, fw_t = p["lw"] + p["O"], s["fw"] + s["O"]
+    want = {"L": lw_t - amt, "J": fw_t + amt, "cut": lw_t + amt}[kind]
+    lo = max(math.ceil((s["O"] + 0.001) * FPS), V[-1] + 12)      # incoming media >= 0
+    hi = math.floor((p["O"] + p["vlen"] - 1 / FPS) * FPS)        # outgoing media still exists
+    v = min(max(fr(want), lo), hi)
+    V.append(v)
+    got = (lw_t - v / FPS) if kind == "L" else (v / FPS - fw_t) if kind == "J" else (v / FPS - lw_t)
+    seam_report.append(f"{p['clip']}->{s['clip']} {kind} wanted {amt:.2f}s got {got:+.2f}s")
+last = SEGS[-1]
+v_end = math.floor((last["O"] + min(last["vlen"] - 1 / FPS, last["lw"] + 0.15)) * FPS)
+V.append(v_end)
+freeze_start = v_end
+TOTAL = v_end + fr(FREEZE)
+freeze_media = (v_end - 1) / FPS - last["O"]
+freeze_img = ROOT / "assets/clips" / f"{last['clip']}-freeze.jpg"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{freeze_media:.3f}", "-i",
+                str(ROOT / "assets/clips" / f"{last['clip']}.mp4"), "-frames:v", "1", "-q:v", "2",
+                str(freeze_img)], check=True)
+
+for k, s in enumerate(SEGS):
+    s["words"] = [dict(text=w["text"], s=fr(w["start"] + s["O"]), e=fr(w["end"] + s["O"]), cut=k)
+                  for w in s["sel"]]
+    s["v0"], s["v1"] = V[k], V[k + 1]
+
+
+def seg_of(clip):
+    return next(k for k, s in enumerate(SEGS) if s["clip"] == clip)
+
+
 FONT_FACE = '@font-face { font-family: "TheBoldFont"; src: url("assets/fonts/theboldfont.ttf"); }'
 
 # ---- captions -----------------------------------------------------------------------
+cta_start = SEGS[-1]["words"][0]["s"] - 1
 cap_words = []
-for ci, c in enumerate(cuts[:-1]):  # the CTA card carries the last clip
-    ws = c["words"][HOOK_CAPTIONS_FROM_WORD:] if ci == 0 else c["words"]
-    for w in ws:
-        cap_words.append(dict(w, cut=ci))
+for k, s in enumerate(SEGS[:-1]):  # the CTA card carries the last clip
+    if k == 0:
+        cf = s["captions_from"]
+        cap_words += [] if cf is None else s["words"][cf:]
+    else:
+        cap_words += s["words"]
 
 groups, cur = [], []
 for i, w in enumerate(cap_words):
@@ -144,18 +233,18 @@ for i, w in enumerate(cap_words):
         groups.append(cur)
         cur = carry
 
-cap_end_limit = cuts[-1]["start"]
 gdefs = []
 for gi, g in enumerate(groups):
     s = g[0]["s"]
-    e = g[-1]["e"] + fr(0.35)
+    e = g[-1]["e"] + fr(0.3)
     if gi + 1 < len(groups):
         e = min(e, groups[gi + 1][0]["s"])
-    cut = cuts[g[-1]["cut"]]
-    e = min(e, cut["start"] + cut["dur"])  # a caption never hangs over the next shot
-    e = max(min(e, cap_end_limit), g[-1]["e"])
+    # Clear at the first picture cut after the last word, so a finished line never sits on the next shot.
+    later_cuts = [v for v in V[1:] if v >= g[-1]["e"]]
+    if later_cuts:
+        e = min(e, later_cuts[0])
+    e = max(min(e, cta_start), g[-1]["e"])
     text = " ".join(disp(w["text"]) for w in g)
-    # +0.14em per word for the .w side margins
     size = CAPTION_MAX
     while size > CAPTION_MIN and (text_width(text, size) + 0.14 * size * len(g)) * CAPTION_POP > TEXT_BOX_WIDTH - 40 - STROKE:
         size -= 2
@@ -163,12 +252,9 @@ for gi, g in enumerate(groups):
 
 cap_html = []
 for gi, g in enumerate(gdefs):
-    gid = f"cg{gi}"
-    spans = " ".join(
-        f'<span class="w" data-s="{f(w["s"])}">{disp(w["text"])}</span>' for w in g["words"]
-    )
+    spans = " ".join(f'<span class="w" data-s="{f(w["s"])}">{disp(w["text"])}</span>' for w in g["words"])
     cap_html.append(
-        f'    <div id="{gid}" class="cg" data-s="{f(g["s"])}" data-e="{f(g["e"])}">'
+        f'    <div id="cg{gi}" class="cg" data-s="{f(g["s"])}" data-e="{f(g["e"])}">'
         f'<div class="cg-in" style="font-size: {g["size"]}px">{spans}</div></div>'
     )
 
@@ -239,10 +325,14 @@ captions = f"""<template>
 """
 
 # ---- hook card ----------------------------------------------------------------------
-hook_end = word_frame(0, HOOK_CAPTIONS_FROM_WORD)
-hook_size = min(fit(line, TEXT_BOX_WIDTH - 100, 100, 56) for line in HOOK_LINES)
-hook_spans = "\n".join(f'        <span class="hook-line">{line}</span>' for line in HOOK_LINES)
-hook = f"""<template>
+h = SEGS[0]
+if h["captions_from"] is not None:
+    hook_end = h["words"][h["captions_from"]]["s"]
+else:
+    hook_end = min(V[1], h["words"][-1]["e"] + fr(0.15))
+hook_size = min(fit(line, TEXT_BOX_WIDTH - 100, 100, 56) for line in hook["lines"])
+hook_spans = "\n".join(f'        <span class="hook-line">{line}</span>' for line in hook["lines"])
+hook_html = f"""<template>
   <style>
     {FONT_FACE}
     #root {{ position: absolute; inset: 0; }}
@@ -282,12 +372,12 @@ hook = f"""<template>
 
 # ---- stat chips ---------------------------------------------------------------------
 stat_hosts, stat_files = [], {}
-for sid, ci, wi, text, align in STATS:
-    s = word_frame(ci, wi) - 2
-    e = cuts[ci]["start"] + cuts[ci]["dur"]
-    d = e - s
+for sid, clip, wi, text, align in STATS:
+    k = seg_of(clip)
+    s0 = SEGS[k]["words"][wi]["s"] - 2
+    d = SEGS[k]["v1"] - s0
     size = fit(text, TEXT_BOX_WIDTH - 100, 72, 48)
-    stat_hosts.append((sid, s, d))
+    stat_hosts.append((sid, s0, d))
     stat_files[sid] = f"""<template>
   <style>
     {FONT_FACE}
@@ -321,10 +411,9 @@ for sid, ci, wi, text, align in STATS:
 """
 
 # ---- CTA ----------------------------------------------------------------------------
-cta_start = cuts[-1]["words"][0]["s"]
 cta_dur = TOTAL - cta_start
 pulse1 = freeze_start - cta_start + 3
-cta = f"""<template>
+cta_html = f"""<template>
   <style>
     {FONT_FACE}
     #root {{ position: absolute; inset: 0; }}
@@ -365,32 +454,41 @@ cta = f"""<template>
 """
 
 # ---- index.html ---------------------------------------------------------------------
-media, cam_js = [], []
-for i, c in enumerate(cuts):
-    # A hair short of the cut so back-to-back clips never overlap in float math.
-    dur = f"{math.floor(c['dur'] / FPS * 1e6) / 1e6 - 0.0005:.6f}"
+media, sound, cam_js = [], [], []
+for k, s in enumerate(SEGS):
+    v0, v1 = s["v0"], s["v1"]
     media.append(
-        f'        <video id="v{i + 1}" class="clip" src="assets/clips/{c["clip"]}.mp4" playsinline '
-        f'data-has-audio="true" data-start="{f(c["start"])}" data-duration="{dur}" '
-        f'data-media-start="{f(c["mi"])}" data-fade-in="0.02" data-fade-out="0.03" data-track-index="0" '
+        f'        <video id="v{k + 1}" class="clip" src="assets/clips/{s["clip"]}.mp4" muted playsinline '
+        f'data-start="{f(v0)}" data-duration="{secs((v1 - v0) / FPS - 0.0005)}" '
+        f'data-media-start="{secs(v0 / FPS - s["O"])}" data-track-index="0" '
         f'style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>'
     )
-    s, e = c["start"], c["start"] + c["dur"]
-    if c["punch"]:
-        wi, pz = c["punch"]
-        p = c["words"][wi]["s"]
-        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {c["z0"]} }}, {{ scale: {c["z1"]}, duration: {f(p - s)}, ease: "none", immediateRender: false }}, {f(s)});')
-        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {c["z1"]} }}, {{ scale: {pz}, duration: {f(4)}, ease: "power3.out", immediateRender: false }}, {f(p)});')
-        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {pz} }}, {{ scale: {round(pz + 0.02, 3)}, duration: {f(e - p - 4)}, ease: "none", immediateRender: false }}, {f(p + 4)});')
+    a_start = s["a_in"] + s["O"]
+    fade_in = 0.02 if k == 0 else max(0.03, min(0.1, s["fw"] - s["a_in"]))
+    fade_out = max(0.03, min(0.1, s["a_out"] - s["lw"]))
+    sound.append(
+        f'      <audio id="a{k + 1}" src="assets/clips/{s["clip"]}.m4a" '
+        f'data-start="{secs(a_start)}" data-duration="{secs(s["a_out"] - s["a_in"])}" '
+        f'data-media-start="{secs(s["a_in"])}" data-fade-in="{fade_in:.2f}" data-fade-out="{fade_out:.2f}" '
+        f'data-track-index="{3 + k % 2}"></audio>'
+    )
+    z0, z1 = s["zoom"]
+    punch = s.get("punch")
+    pf = s["words"][punch[0]]["s"] if punch else None
+    if punch and v0 < pf < v1 - 6:
+        pz = punch[1]
+        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {z0} }}, {{ scale: {z1}, duration: {f(pf - v0)}, ease: "none", immediateRender: false }}, {f(v0)});')
+        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {z1} }}, {{ scale: {pz}, duration: {f(4)}, ease: "power3.out", immediateRender: false }}, {f(pf)});')
+        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {pz} }}, {{ scale: {round(pz + 0.02, 3)}, duration: {f(v1 - pf - 4)}, ease: "none", immediateRender: false }}, {f(pf + 4)});')
     else:
-        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {c["z0"]} }}, {{ scale: {c["z1"]}, duration: {f(c["dur"])}, ease: "none", immediateRender: false }}, {f(s)});')
-last = cuts[-1]
+        cam_js.append(f'      tl.fromTo("#cam", {{ scale: {z0} }}, {{ scale: {z1}, duration: {f(v1 - v0)}, ease: "none", immediateRender: false }}, {f(v0)});')
+lz = SEGS[-1]["zoom"][1]
 media.append(
-    f'        <img id="freeze" class="clip" src="assets/clips/{last["clip"]}-last.jpg" '
+    f'        <img id="freeze" class="clip" src="assets/clips/{freeze_img.name}" '
     f'data-start="{f(freeze_start)}" data-duration="{f(TOTAL - freeze_start)}" data-track-index="0" '
     f'style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" />'
 )
-cam_js.append(f'      tl.fromTo("#cam", {{ scale: {last["z1"]} }}, {{ scale: {round(last["z1"] + 0.04, 3)}, duration: {f(TOTAL - freeze_start)}, ease: "power1.out", immediateRender: false }}, {f(freeze_start)});')
+cam_js.append(f'      tl.fromTo("#cam", {{ scale: {lz} }}, {{ scale: {round(lz + 0.04, 3)}, duration: {f(TOTAL - freeze_start)}, ease: "power1.out", immediateRender: false }}, {f(freeze_start)});')
 
 
 def host(hid, start, dur, track, kind, z):
@@ -402,9 +500,9 @@ def host(hid, start, dur, track, kind, z):
 
 
 hosts = [host("hook", 0, hook_end, 1, "graphics", 3)]
-hosts += [host(sid, s, d, 1, "graphics", 3) for sid, s, d in stat_hosts]
+hosts += [host(sid, s0, d, 1, "graphics", 3) for sid, s0, d in stat_hosts]
 hosts.append(host("cta", cta_start, cta_dur, 1, "graphics", 3))
-hosts.append(host("captions", 0, cap_end_limit, 2, "captions", 4))
+hosts.append(host("captions", 0, cta_start, 2, "captions", 4))
 
 index = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
@@ -419,10 +517,12 @@ index = f"""<!doctype html>
     </style>
   </head>
   <body>
+    <!-- variant: {variant} -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="{f(TOTAL)}" data-width="1080" data-height="1920">
       <div id="cam">
 {chr(10).join(media)}
       </div>
+{chr(10).join(sound)}
 {chr(10).join(hosts)}
     </div>
     <script>
@@ -437,15 +537,14 @@ index = f"""<!doctype html>
 (ROOT / "compositions").mkdir(exist_ok=True)
 (ROOT / "index.html").write_text(index)
 (ROOT / "compositions/captions.html").write_text(captions)
-(ROOT / "compositions/hook.html").write_text(hook)
-(ROOT / "compositions/cta.html").write_text(cta)
+(ROOT / "compositions/hook.html").write_text(hook_html)
+(ROOT / "compositions/cta.html").write_text(cta_html)
 for sid, body in stat_files.items():
     (ROOT / f"compositions/{sid}.html").write_text(body)
 
-print(f"total {f(TOTAL)}s, {len(cuts)} cuts, {len(gdefs)} caption groups, hook text {hook_size}px")
-for c in cuts:
-    print(f"  {c['clip']} @ {f(c['start']):>7}  dur {f(c['dur'])}")
-for sid, s, d in stat_hosts:
-    print(f"  {sid} @ {f(s)} for {f(d)}")
-print(f"  hook 0-{f(hook_end)}, cta @ {f(cta_start)}, freeze @ {f(freeze_start)}")
-print("  groups:", " | ".join(f'{" ".join(disp(w["text"]) for w in g["words"])} ({g["size"]})' for g in gdefs))
+print(f"variant {variant}: {f(TOTAL)}s, {len(SEGS)} shots, {len(gdefs)} caption groups, hook text {hook_size}px")
+for k, s in enumerate(SEGS):
+    print(f"  {s['clip']} picture {f(s['v0']):>9}-{f(s['v1']):<9} audio {secs(s['a_in'] + s['O']):>9}-{secs(s['a_out'] + s['O']):<9}"
+          f" {' '.join(w['text'] for w in s['sel'])[:60]}")
+for line in seam_report:
+    print("  seam", line)

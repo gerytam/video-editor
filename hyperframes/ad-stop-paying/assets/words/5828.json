@@ -1,0 +1,80 @@
+[
+  {
+    "id": "w0",
+    "text": "If",
+    "start": 0.32,
+    "end": 0.56
+  },
+  {
+    "id": "w1",
+    "text": "you've",
+    "start": 0.56,
+    "end": 0.88
+  },
+  {
+    "id": "w2",
+    "text": "already",
+    "start": 0.88,
+    "end": 1.12
+  },
+  {
+    "id": "w3",
+    "text": "been",
+    "start": 1.12,
+    "end": 1.28
+  },
+  {
+    "id": "w4",
+    "text": "burned",
+    "start": 1.28,
+    "end": 1.6
+  },
+  {
+    "id": "w5",
+    "text": "by",
+    "start": 1.6,
+    "end": 1.76
+  },
+  {
+    "id": "w6",
+    "text": "a",
+    "start": 1.76,
+    "end": 1.84
+  },
+  {
+    "id": "w7",
+    "text": "marketing",
+    "start": 1.84,
+    "end": 2.24
+  },
+  {
+    "id": "w8",
+    "text": "agency,",
+    "start": 2.4,
+    "end": 2.8
+  },
+  {
+    "id": "w9",
+    "text": "this",
+    "start": 2.8,
+    "end": 2.96
+  },
+  {
+    "id": "w10",
+    "text": "one's",
+    "start": 2.96,
+    "end": 3.2
+  },
+  {
+    "id": "w11",
+    "text": "for",
+    "start": 3.2,
+    "end": 3.36
+  },
+  {
+    "id": "w12",
+    "text": "you.",
+    "start": 3.36,
+    "end": 3.6
+  }
+]

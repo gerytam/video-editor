@@ -1,0 +1,32 @@
+[
+  {
+    "id": "w0",
+    "text": "But",
+    "start": 0.48,
+    "end": 0.64
+  },
+  {
+    "id": "w1",
+    "text": "one",
+    "start": 0.72,
+    "end": 1.04
+  },
+  {
+    "id": "w2",
+    "text": "month",
+    "start": 1.04,
+    "end": 1.28
+  },
+  {
+    "id": "w3",
+    "text": "is",
+    "start": 1.28,
+    "end": 1.44
+  },
+  {
+    "id": "w4",
+    "text": "packed?",
+    "start": 1.44,
+    "end": 1.84
+  }
+]

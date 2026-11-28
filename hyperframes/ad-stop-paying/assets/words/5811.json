@@ -1,0 +1,62 @@
+[
+  {
+    "id": "w0",
+    "text": "Do",
+    "start": 0.56,
+    "end": 0.88
+  },
+  {
+    "id": "w1",
+    "text": "not",
+    "start": 0.88,
+    "end": 1.04
+  },
+  {
+    "id": "w2",
+    "text": "renew",
+    "start": 1.04,
+    "end": 1.44
+  },
+  {
+    "id": "w3",
+    "text": "your",
+    "start": 1.44,
+    "end": 1.6
+  },
+  {
+    "id": "w4",
+    "text": "ad",
+    "start": 1.6,
+    "end": 1.76
+  },
+  {
+    "id": "w5",
+    "text": "contract",
+    "start": 1.92,
+    "end": 2.4
+  },
+  {
+    "id": "w6",
+    "text": "until",
+    "start": 2.4,
+    "end": 2.64
+  },
+  {
+    "id": "w7",
+    "text": "you",
+    "start": 2.64,
+    "end": 2.72
+  },
+  {
+    "id": "w8",
+    "text": "hear",
+    "start": 2.72,
+    "end": 3.12
+  },
+  {
+    "id": "w9",
+    "text": "this.",
+    "start": 3.12,
+    "end": 3.52
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "w0",
+    "text": "And",
+    "start": 0.4,
+    "end": 0.64
+  },
+  {
+    "id": "w1",
+    "text": "the",
+    "start": 0.64,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "next",
+    "start": 0.8,
+    "end": 1.12
+  },
+  {
+    "id": "w3",
+    "text": "is",
+    "start": 1.12,
+    "end": 1.36
+  },
+  {
+    "id": "w4",
+    "text": "quiet.",
+    "start": 1.36,
+    "end": 2
+  }
+]
