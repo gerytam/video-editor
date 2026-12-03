@@ -1,0 +1,284 @@
+[
+  {
+    "id": "w0",
+    "text": "If",
+    "start": 2.64,
+    "end": 3.04
+  },
+  {
+    "id": "w1",
+    "text": "you're",
+    "start": 3.04,
+    "end": 3.28
+  },
+  {
+    "id": "w2",
+    "text": "ready",
+    "start": 3.28,
+    "end": 3.6
+  },
+  {
+    "id": "w3",
+    "text": "to",
+    "start": 3.6,
+    "end": 3.68
+  },
+  {
+    "id": "w4",
+    "text": "put",
+    "start": 3.68,
+    "end": 3.92
+  },
+  {
+    "id": "w5",
+    "text": "real",
+    "start": 3.92,
+    "end": 4.16
+  },
+  {
+    "id": "w6",
+    "text": "money",
+    "start": 4.16,
+    "end": 4.48
+  },
+  {
+    "id": "w7",
+    "text": "into",
+    "start": 4.48,
+    "end": 4.72
+  },
+  {
+    "id": "w8",
+    "text": "growth,",
+    "start": 4.72,
+    "end": 5.2
+  },
+  {
+    "id": "w9",
+    "text": "message",
+    "start": 5.2,
+    "end": 5.52
+  },
+  {
+    "id": "w10",
+    "text": "me",
+    "start": 5.52,
+    "end": 5.68
+  },
+  {
+    "id": "w11",
+    "text": "the",
+    "start": 5.68,
+    "end": 5.76
+  },
+  {
+    "id": "w12",
+    "text": "word",
+    "start": 5.76,
+    "end": 5.92
+  },
+  {
+    "id": "w13",
+    "text": "kitchen",
+    "start": 6.08,
+    "end": 6.4
+  },
+  {
+    "id": "w14",
+    "text": "and",
+    "start": 6.64,
+    "end": 6.8
+  },
+  {
+    "id": "w15",
+    "text": "I'll",
+    "start": 6.8,
+    "end": 7.12
+  },
+  {
+    "id": "w16",
+    "text": "and",
+    "start": 7.6,
+    "end": 7.92
+  },
+  {
+    "id": "w17",
+    "text": "I'll",
+    "start": 7.92,
+    "end": 8.24
+  },
+  {
+    "id": "w18",
+    "text": "what?",
+    "start": 8.4,
+    "end": 8.8
+  },
+  {
+    "id": "w19",
+    "text": "And",
+    "start": 10.4,
+    "end": 10.64
+  },
+  {
+    "id": "w20",
+    "text": "I'll",
+    "start": 10.64,
+    "end": 10.88
+  },
+  {
+    "id": "w21",
+    "text": "send",
+    "start": 10.88,
+    "end": 11.2
+  },
+  {
+    "id": "w22",
+    "text": "you",
+    "start": 11.2,
+    "end": 11.36
+  },
+  {
+    "id": "w23",
+    "text": "the",
+    "start": 11.36,
+    "end": 11.44
+  },
+  {
+    "id": "w24",
+    "text": "game",
+    "start": 11.44,
+    "end": 11.84
+  },
+  {
+    "id": "w25",
+    "text": "plan.",
+    "start": 11.84,
+    "end": 14.32
+  },
+  {
+    "id": "w26",
+    "text": "If",
+    "start": 17.6,
+    "end": 17.84
+  },
+  {
+    "id": "w27",
+    "text": "you're",
+    "start": 17.84,
+    "end": 18.16
+  },
+  {
+    "id": "w28",
+    "text": "ready",
+    "start": 18.16,
+    "end": 18.48
+  },
+  {
+    "id": "w29",
+    "text": "to",
+    "start": 18.48,
+    "end": 18.56
+  },
+  {
+    "id": "w30",
+    "text": "put",
+    "start": 18.56,
+    "end": 18.8
+  },
+  {
+    "id": "w31",
+    "text": "real",
+    "start": 18.8,
+    "end": 19.04
+  },
+  {
+    "id": "w32",
+    "text": "money",
+    "start": 19.04,
+    "end": 19.36
+  },
+  {
+    "id": "w33",
+    "text": "into",
+    "start": 19.36,
+    "end": 19.68
+  },
+  {
+    "id": "w34",
+    "text": "growth,",
+    "start": 19.68,
+    "end": 20.24
+  },
+  {
+    "id": "w35",
+    "text": "message",
+    "start": 20.24,
+    "end": 20.64
+  },
+  {
+    "id": "w36",
+    "text": "me",
+    "start": 20.64,
+    "end": 20.8
+  },
+  {
+    "id": "w37",
+    "text": "the",
+    "start": 20.8,
+    "end": 20.88
+  },
+  {
+    "id": "w38",
+    "text": "word",
+    "start": 20.88,
+    "end": 21.12
+  },
+  {
+    "id": "w39",
+    "text": "kitchen",
+    "start": 21.12,
+    "end": 21.6
+  },
+  {
+    "id": "w40",
+    "text": "and",
+    "start": 21.68,
+    "end": 21.84
+  },
+  {
+    "id": "w41",
+    "text": "I'll",
+    "start": 21.84,
+    "end": 22.08
+  },
+  {
+    "id": "w42",
+    "text": "send",
+    "start": 22.08,
+    "end": 22.32
+  },
+  {
+    "id": "w43",
+    "text": "you",
+    "start": 22.32,
+    "end": 22.4
+  },
+  {
+    "id": "w44",
+    "text": "the",
+    "start": 22.4,
+    "end": 22.56
+  },
+  {
+    "id": "w45",
+    "text": "game",
+    "start": 22.56,
+    "end": 22.8
+  },
+  {
+    "id": "w46",
+    "text": "plan.",
+    "start": 22.8,
+    "end": 23.44
+  }
+]

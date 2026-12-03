@@ -1,0 +1,62 @@
+[
+  {
+    "id": "w0",
+    "text": "Kitchen",
+    "start": 1.44,
+    "end": 2
+  },
+  {
+    "id": "w1",
+    "text": "designers,",
+    "start": 2,
+    "end": 2.64
+  },
+  {
+    "id": "w2",
+    "text": "your",
+    "start": 2.64,
+    "end": 2.72
+  },
+  {
+    "id": "w3",
+    "text": "best",
+    "start": 2.8,
+    "end": 3.04
+  },
+  {
+    "id": "w4",
+    "text": "leads",
+    "start": 3.04,
+    "end": 3.44
+  },
+  {
+    "id": "w5",
+    "text": "aren't",
+    "start": 3.44,
+    "end": 3.68
+  },
+  {
+    "id": "w6",
+    "text": "searching",
+    "start": 3.68,
+    "end": 4.08
+  },
+  {
+    "id": "w7",
+    "text": "for",
+    "start": 4.08,
+    "end": 4.16
+  },
+  {
+    "id": "w8",
+    "text": "you",
+    "start": 4.16,
+    "end": 4.32
+  },
+  {
+    "id": "w9",
+    "text": "yet.",
+    "start": 4.32,
+    "end": 4.88
+  }
+]
