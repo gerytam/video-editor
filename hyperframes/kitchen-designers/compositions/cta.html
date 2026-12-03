@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "TheBoldFont"; src: url("assets/fonts/theboldfont.ttf"); }
+    #root { position: absolute; inset: 0; }
+    #cta-row {
+      position: absolute; left: 80px; width: 920px; top: 1036px; height: 200px;
+      display: flex; align-items: center; justify-content: center; gap: 26px;
+      font-family: "TheBoldFont", sans-serif;
+    }
+    #cta-dm {
+      font-size: 110px; line-height: 1; color: #ffffff;
+      -webkit-text-stroke: 18px #000000; paint-order: stroke fill;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+    }
+    #cta-chip {
+      font-size: 112px; line-height: 1; color: #000000; background: #FFE800;
+      padding: 22px 34px 16px; border-radius: 18px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-wrap" class="clip" data-start="0" data-duration="6.6">
+      <div id="cta-row"><div id="cta-dm">DM ME</div><div id="cta-chip">KITCHEN</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cta-dm", { scale: 0.6, y: 40 }, 0);
+    tl.to("#cta-dm", { scale: 1, y: 0, duration: 0.22, ease: "back.out(2.6)" }, 0);
+    tl.set("#cta-chip", { scale: 0.4, rotation: -8 }, 0);
+    tl.to("#cta-chip", { scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.4)" }, 0.24);
+    tl.to("#cta-chip", { scale: 1.1, duration: 0.166666, ease: "power2.out" }, 5.7);
+    tl.to("#cta-chip", { scale: 1, duration: 0.166666, ease: "power2.in" }, 5.866666);
+    tl.to("#cta-chip", { scale: 1.1, duration: 0.166666, ease: "power2.out" }, 6.133333);
+    tl.to("#cta-chip", { scale: 1, duration: 0.166666, ease: "power2.in" }, 6.3);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

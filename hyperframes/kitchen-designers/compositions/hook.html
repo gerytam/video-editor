@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "TheBoldFont"; src: url("assets/fonts/theboldfont.ttf"); }
+    #root { position: absolute; inset: 0; }
+    #hook-card {
+      position: absolute;
+      left: 100px;
+      width: 880px;
+      top: 300px;
+      padding: 26px 30px 20px;
+      background: #FFE800;
+      color: #000000;
+      font-family: "TheBoldFont", sans-serif;
+      font-size: 70px;
+      line-height: 1.02;
+      text-align: center;
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+    .hook-line { display: block; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-wrap" class="clip" data-start="0" data-duration="3.266666">
+      <div id="hook-card">
+        <span class="hook-line">KITCHEN DESIGNERS</span>
+        <span class="hook-line">YOUR BEST LEADS AREN'T</span>
+        <span class="hook-line">SEARCHING FOR YOU YET</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#hook-card", { scale: 1.14, rotation: -3, opacity: 1, y: 0 }, 0);
+    tl.to("#hook-card", { scale: 1, rotation: -2, duration: 0.3, ease: "back.out(2.2)" }, 0);
+    tl.to("#hook-card", { opacity: 0, y: 30, duration: 0.133333, ease: "power2.in" }, 3.1);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

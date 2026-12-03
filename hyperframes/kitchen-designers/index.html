@@ -5,57 +5,58 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
-      :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1080px;
-        height: 1920px;
-        overflow: hidden;
-        background: var(--ground);
-      }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-      }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 36%; }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="10"
-      data-width="1080"
-      data-height="1920"
-    >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+    <!-- variant: kitchen -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.433333" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="v1" class="clip" src="assets/clips/hook.mp4" muted playsinline data-start="0" data-duration="3.666166" data-media-start="1.339999" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <video id="v2" class="clip" src="assets/clips/C3526.mp4" muted playsinline data-start="3.666666" data-duration="3.932833" data-media-start="2.156666" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <video id="v3" class="clip" src="assets/clips/C3528.mp4" muted playsinline data-start="7.6" data-duration="5.166166" data-media-start="2.1" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <video id="v4" class="clip" src="assets/clips/C3529.mp4" muted playsinline data-start="12.766666" data-duration="6.8995" data-media-start="2.786666" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <video id="v5" class="clip" src="assets/clips/C3530.mp4" muted playsinline data-start="19.666666" data-duration="10.632833" data-media-start="0.796666" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <video id="v6" class="clip" src="assets/clips/C3531.mp4" muted playsinline data-start="30.3" data-duration="7.766166" data-media-start="2.75" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <video id="v7" class="clip" src="assets/clips/C3533.mp4" muted playsinline data-start="38.066666" data-duration="8.032833" data-media-start="2.076666" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <video id="v8" class="clip" src="assets/clips/C3534.mp4" muted playsinline data-start="46.1" data-duration="5.332833" data-media-start="2.74" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+        <img id="freeze" class="clip" src="assets/clips/C3534-freeze.jpg" data-start="51.433333" data-duration="1" data-track-index="0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" />
+      </div>
+      <audio id="a1" src="assets/clips/hook.m4a" data-start="0" data-duration="3.25" data-media-start="1.339999" data-fade-in="0.02" data-fade-out="0.10" data-track-index="3"></audio>
+      <audio id="a2" src="assets/clips/C3526.m4a" data-start="3.17" data-duration="4.81" data-media-start="1.66" data-fade-in="0.10" data-fade-out="0.10" data-track-index="4"></audio>
+      <audio id="a3" src="assets/clips/C3528.m4a" data-start="7.899999" data-duration="4.61" data-media-start="2.4" data-fade-in="0.10" data-fade-out="0.10" data-track-index="3"></audio>
+      <audio id="a4" src="assets/clips/C3529.m4a" data-start="12.43" data-duration="7.62" data-media-start="2.45" data-fade-in="0.05" data-fade-out="0.10" data-track-index="4"></audio>
+      <audio id="a5" src="assets/clips/C3530.m4a" data-start="19.97" data-duration="10.059999" data-media-start="1.099999" data-fade-in="0.10" data-fade-out="0.10" data-track-index="3"></audio>
+      <audio id="a6" src="assets/clips/C3531.m4a" data-start="29.95" data-duration="8.57" data-media-start="2.4" data-fade-in="0.10" data-fade-out="0.10" data-track-index="4"></audio>
+      <audio id="a7" src="assets/clips/C3533.m4a" data-start="38.44" data-duration="7.399999" data-media-start="2.45" data-fade-in="0.05" data-fade-out="0.10" data-track-index="3"></audio>
+      <audio id="a8" src="assets/clips/C3534.m4a" data-start="45.76" data-duration="5.659999" data-media-start="2.4" data-fade-in="0.10" data-fade-out="0.10" data-track-index="4"></audio>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.266666" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="stat3" data-composition-id="stat3" data-composition-src="compositions/stat3.html" data-start="10.733333" data-duration="2.033333" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="stat50" data-composition-id="stat50" data-composition-src="compositions/stat50.html" data-start="14.166666" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="statret" data-composition-id="statret" data-composition-src="compositions/statret.html" data-start="43.233333" data-duration="2.866666" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="45.833333" data-duration="6.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="45.833333" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 4"></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.04, duration: 3.666666, ease: "none", immediateRender: false }, 0);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.04, duration: 3.933333, ease: "none", immediateRender: false }, 3.666666);
+      tl.fromTo("#cam", { scale: 1.06 }, { scale: 1.09, duration: 5.166666, ease: "none", immediateRender: false }, 7.6);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 1.466666, ease: "none", immediateRender: false }, 12.766666);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.1, duration: 0.133333, ease: "power3.out", immediateRender: false }, 14.233333);
+      tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.12, duration: 5.3, ease: "none", immediateRender: false }, 14.366666);
+      tl.fromTo("#cam", { scale: 1.08 }, { scale: 1.11, duration: 10.633333, ease: "none", immediateRender: false }, 19.666666);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 2.4, ease: "none", immediateRender: false }, 30.3);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.1, duration: 0.133333, ease: "power3.out", immediateRender: false }, 32.7);
+      tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.12, duration: 5.233333, ease: "none", immediateRender: false }, 32.833333);
+      tl.fromTo("#cam", { scale: 1.06 }, { scale: 1.09, duration: 8.033333, ease: "none", immediateRender: false }, 38.066666);
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 3.266666, ease: "none", immediateRender: false }, 46.1);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.1, duration: 0.133333, ease: "power3.out", immediateRender: false }, 49.366666);
+      tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.12, duration: 1.933333, ease: "none", immediateRender: false }, 49.5);
+      tl.fromTo("#cam", { scale: 1.03 }, { scale: 1.07, duration: 1, ease: "power1.out", immediateRender: false }, 51.433333);
       window.__timelines["main"] = tl;
-      tl.seek(0);
     </script>
   </body>
 </html>

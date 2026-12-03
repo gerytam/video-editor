@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: "TheBoldFont"; src: url("assets/fonts/theboldfont.ttf"); }
+    #root { position: absolute; inset: 0; }
+    #stat3-row { position: absolute; left: 80px; width: 920px; top: 300px; display: flex; justify-content: center; }
+    #stat3-chip {
+      background: #FFE800;
+      color: #000000;
+      font-family: "TheBoldFont", sans-serif;
+      font-size: 72px;
+      line-height: 1;
+      padding: 20px 30px 16px;
+      border-radius: 16px;
+      white-space: nowrap;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="stat3" data-width="1080" data-height="1920">
+    <div id="stat3-wrap" class="clip" data-start="0" data-duration="2.033333">
+      <div id="stat3-row"><div id="stat3-chip">1 OF 3 QUOTES</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#stat3-chip", { scale: 0.5, opacity: 0, rotation: -4, y: 0 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.28, ease: "back.out(2.4)" }, 0);
+    tl.to("#stat3-chip", { opacity: 0, y: -24, duration: 0.133333, ease: "power2.in" }, 1.866666);
+    window.__timelines["stat3"] = tl;
+  </script>
+</template>

@@ -64,12 +64,12 @@ def take_range(clip):
 # seam: how the previous clip hands over to this one ("L"/"J"/"cut", seconds).
 HOOKS = {
     "kitchen": dict(clip="hook", lines=["KITCHEN DESIGNERS", "YOUR BEST LEADS AREN'T", "SEARCHING FOR YOU YET"],
-                    captions_from=None, seam=("cut", 0.12), zoom=(1.00, 1.04), card_top=300),
+                    captions_from=None, seam=("cut", 0.55), zoom=(1.00, 1.04), card_top=300),  # cut on the selfie whip-down
 }
 
 BODY = [
     # phone still up when the picture cuts, drops as he starts talking
-    dict(clip="C3526", words=take_range("C3526"), zoom=(1.00, 1.04), gap=0.45),  # They're scrolling at night...
+    dict(clip="C3526", words=take_range("C3526"), zoom=(1.00, 1.04), gap=0.88),  # They're scrolling at night...
     dict(clip="C3528", words=take_range("C3528"), zoom=(1.06, 1.09), seam=("L", 0.25)),  # ...one of three quotes.
     dict(clip="C3529", words=take_range("C3529"), zoom=(1.00, 1.03), punch=(6, 1.10), seam=("J", 0.30)),  # I'm Philip... fifty
     dict(clip="C3530", words=take_range("C3530"), zoom=(1.08, 1.11), seam=("L", 0.25)),  # We help turn your finished kitchens...
@@ -137,7 +137,30 @@ def probe(path, stream):
 
 def load_words(clip):
     data = json.loads((ROOT / "assets/words" / f"{clip}.json").read_text())
-    return data if isinstance(data, list) else data["words"]
+    words = data if isinstance(data, list) else data["words"]
+    return tighten_ends(clip, words)
+
+
+def tighten_ends(clip, words):
+    """The transcriber stretches a word before a pause up to the next word.
+    Pull each word's end back to where the voice actually stops (10 ms RMS
+    frames above the clip's noise floor + 15 dB), so pauses read as pauses."""
+    import numpy as np
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "assets/clips" / f"{clip}.mp4"), "-vn",
+                          "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+    hop = 160  # 10 ms
+    n = len(x) // hop
+    rms = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+    db = 20 * np.log10(rms)
+    loud = db > np.percentile(db, 10) + 15
+    out = []
+    for w in words:
+        a, b = int(w["start"] * 100), int(w["end"] * 100)
+        hits = np.nonzero(loud[a:b])[0]
+        end = w["end"] if len(hits) == 0 else min(w["end"], (a + hits[-1]) / 100 + 0.06)
+        out.append(dict(w, end=max(end, w["start"] + 0.08)))
+    return out
 
 
 def disp(text):
@@ -166,11 +189,13 @@ for k, s in enumerate(SEGS):
     s["vlen"], s["alen"] = probe(mp4, "v"), probe(m4a, "a")
     s["fw"], s["lw"] = sel[0]["start"], sel[-1]["end"]
     a_in = max(0.0, s["fw"] - PRE)
-    if w0 > 0:
-        a_in = max(a_in, allw[w0 - 1]["end"] + 0.03)
+    if w0 > 0:  # skip an earlier take's last word, but never cut into this take's first word
+        a_in = max(a_in, min(allw[w0 - 1]["end"] + 0.03, s["fw"] - 0.05))
     a_out = min(s["alen"] - 0.02, s["lw"] + POST)
+    s["a_cap"] = s["alen"] - 0.02  # furthest the audio may run before the next unused word
     if w1 < len(allw):
         a_out = min(a_out, allw[w1]["start"] - 0.03)
+        s["a_cap"] = allw[w1]["start"] - 0.03
     s["a_in"], s["a_out"], s["sel"] = a_in, a_out, sel
     if k == 0:
         s["O"] = -a_in  # timeline = media + O
@@ -178,10 +203,13 @@ for k, s in enumerate(SEGS):
         p = SEGS[k - 1]
         s["O"] = p["lw"] + p["O"] + s.get("gap", GAP) - s["fw"]
         # Room tone must overlap the previous line's, or the join drops to dead silence.
-        floor_in = allw[w0 - 1]["end"] + 0.03 if w0 > 0 else 0.0
+        floor_in = min(allw[w0 - 1]["end"] + 0.03, s["fw"] - 0.05) if w0 > 0 else 0.0
         want_in = (p["a_out"] + p["O"] - 0.08) - s["O"]
         if a_in > want_in:
             s["a_in"] = a_in = max(want_in, floor_in)
+        # Still no overlap: carry the previous line's room tone forward instead.
+        if a_in + s["O"] > p["a_out"] + p["O"] - 0.06:
+            p["a_out"] = min(a_in + s["O"] + 0.08 - p["O"], p["a_cap"])
 
 # ---- picture: move each cut off the audio join ---------------------------------------
 V = [0]
